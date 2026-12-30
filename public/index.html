@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AirDrums</title>
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#111318"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#111318;color:#eef;font:16px system-ui,sans-serif;padding:max(12px,env(safe-area-inset-top)) 14px 14px;min-height:100dvh;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit;background:#252a34;border:1px solid #3a4150;border-radius:12px;padding:12px}
+button:active,.on{background:#e8590c!important;border-color:#e8590c}
+section{display:flex;flex-direction:column;gap:10px;max-width:440px;margin:auto}
+[hidden]{display:none!important}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+#map{width:100%;aspect-ratio:4/3;background:#191d25;border-radius:14px}
+#pedal{height:22vh;font-size:22px;font-weight:700;touch-action:none}
+#status{font-size:14px;color:#9aa4b8;text-align:center}
+</style></head><body>
+<section id="lobby">
+  <h1>🥁 AirDrums</h1>
+  <p>Use the same room code on both phones.</p>
+  <input id="room" inputmode="numeric" maxlength="4" placeholder="Room code (4 digits)">
+  <button id="asSpeaker">Join: this phone plays the sound 🔊</button>
+  <button id="asStick">Join: silent stick</button>
+  <p id="err"></p>
+</section>
+<section id="play" hidden>
+  <div id="status">connecting…</div>
+  <svg id="map" viewBox="-100 -75 200 150"></svg>
+  <div class="row"><button id="center">🎯 Center</button><button id="speaker">🔊 Sound here</button></div>
+  <button id="pedal">KICK</button>
+  <div class="row"><button id="openHat">Hold: open hi-hat</button><button id="edit">✏️ Edit kit</button></div>
+  <section id="editor" hidden>
+    <select id="pick"></select>
+    <div class="row"><button id="place">Place where I aim</button><button id="remove">Remove</button></div>
+    <div class="row"><button id="reset">Reset kit</button></div>
+    <label>Swing force needed <input id="sens" type="range" min="80" max="400" style="width:100%"></label>
+  </section>
+</section>
+<script type="module" src="/app.js"></script>
+</body></html>
